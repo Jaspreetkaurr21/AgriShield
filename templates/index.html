@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ ui.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">🌾 AgriShield AI</div>
+    <div class="lang-container">
+        <a href="/set_language/en" class="lang-btn">English</a>
+        <a href="/set_language/hi" class="lang-btn">हिंदी</a>
+        <a href="/set_language/pa" class="lang-btn">ਪੰਜਾਬੀ</a>
+        <a href="/set_language/ta" class="lang-btn">தமிழ்</a>
+    </div>
+</header>
+
+<div class="container form-container">
+    
+    <h1 class="page-title">{{ ui.title }}</h1>
+    <p class="page-subtitle">{{ ui.subtitle }}</p>
+
+    <div class="card form-card">
+        <h2>🌱 {{ ui.enter_details }}</h2>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>{{ ui.crop }}</label>
+                    <select name="crop" required>
+                        {% for val, text in crop_dict.items() %}
+                        <option value="{{ val }}">{{ text }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>{{ ui.state }}</label>
+                    <select name="state" required>
+                        {% for val, text in state_dict.items() %}
+                        <option value="{{ val }}">{{ text }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>{{ ui.stage }}</label>
+                <select name="stage" required>
+                    {% for val, text in stage_dict.items() %}
+                    <option value="{{ val }}">{{ text }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>{{ ui.upload }}</label>
+                <div style="display: flex; align-items: center; gap: 15px; margin-top: 5px;">
+                    <label for="image-upload" class="btn-secondary" style="cursor: pointer; margin: 0; padding: 0.8rem 1.5rem; width: auto;">
+                        📁 {{ ui.choose_file }}
+                    </label>
+                    <input type="file" name="image" id="image-upload" style="display: none;" 
+                           onchange="document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : '{{ ui.no_file_chosen }}'">
+                    <span id="file-name" style="color: #666; font-size: 14px;">{{ ui.no_file_chosen }}</span>
+                </div>
+            </div>
+
+            <input type="hidden" name="lat" id="lat">
+            <input type="hidden" name="lon" id="lon">
+
+            <button type="submit" class="btn-primary">
+                🔍 {{ ui.analyze }}
+            </button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    © 2026 {{ ui.app_name }} | {{ ui.subtitle }}
+</footer>
+
+<script>
+navigator.geolocation.getCurrentPosition(function(pos) {
+    document.getElementById("lat").value = pos.coords.latitude;
+    document.getElementById("lon").value = pos.coords.longitude;
+});
+</script>
+
+</body>
+</html>

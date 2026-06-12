@@ -1,0 +1,46 @@
+# ==========================================
+# 1. Image Datasets & Archives (CRITICAL FIX)
+# ==========================================
+filtered_pest_images/
+pest_image_dataset/
+*.zip
+*.tar.gz
+*.rar
+
+# ==========================================
+# 2. Tabular Datasets
+# ==========================================
+*.csv
+*.xlsx
+*.json
+
+# ==========================================
+# 3. Deep Learning Weights & Models
+# ==========================================
+*.keras
+*.h5
+*.pb
+*.tflite
+*.pkl
+*.joblib
+models/
+
+# ==========================================
+# 4. Environments & Runtime Folders
+# ==========================================
+__pycache__/
+*.py[cod]
+instance/
+.env
+venv/
+uploads/
+static/uploads/*
+!static/uploads/.gitkeep
+
+# ==========================================
+# 5. Notebooks & IDE Configuration
+# ==========================================
+.ipynb_checkpoints/
+notebooks/
+.vscode/
+.DS_Store

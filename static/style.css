@@ -1,0 +1,242 @@
+/* =======================================================
+   AGRISHIELD AI - MODERN PREMIUM UI STYLES
+   ======================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #1b5e20; 
+    --primary-light: #4caf50; 
+    --bg-color: #f4f9f4; 
+    --card-bg: #ffffff;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --border-color: #e2e8f0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(rgba(27, 94, 32, 0.75), rgba(10, 35, 15, 0.85)), 
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Headings */
+h1, h2, h3 { text-align: center; margin-top: 0; color: var(--primary); }
+
+.page-title {
+    color: #ffffff;
+    text-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+    margin-bottom: 0.5rem;
+    font-size: 2.2rem;
+    text-align: center;
+}
+
+.page-subtitle {
+    color: #e2e8f0;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    text-shadow: 0px 2px 5px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(1, 26, 3, 0.85);
+    backdrop-filter: blur(50px);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: relative;
+
+}
+
+.logo { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.lang-container { position: absolute; right: 2rem; }
+.lang-btn {
+    background: rgba(255,255,255,0.2); color: white; text-decoration: none;
+    padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500;
+    transition: all 0.3s ease; margin-left: 5px;
+}
+.lang-btn:hover { background: rgba(255,255,255,0.4); }
+
+/* =========================================
+   NEW LAYOUT GRIDS (Fixes the squishing!)
+   ========================================= */
+.container {
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    flex-grow: 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Form page layout width */
+.form-container { max-width: 750px; }
+
+/* Result page layout width (wider for side-by-side cards) */
+.dashboard-container { max-width: 1100px; }
+
+/* Side-by-side cards for the Result Page */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    align-items: stretch;
+}
+
+/* Side-by-side inputs for the Home Page */
+.form-row {
+    display: flex;
+    gap: 1.5rem;
+}
+.form-row .form-group {
+    flex: 1; /* Makes them equal width */
+}
+/* =========================================
+   HISTORY PAGE STYLES
+   ========================================= */
+
+/* Table Container for Responsiveness */
+.table-responsive {
+    overflow-x: auto;
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* History Table Base */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+}
+
+/* Table Headers */
+.history-table th {
+    background-color: #f8fafc;
+    color: #4a5568;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+/* Table Cells */
+.history-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    color: #2d3748;
+    vertical-align: middle;
+}
+
+/* Row Hover Effect */
+.history-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.history-table tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Risk Badges */
+.badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px; /* Pill shape */
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-block;
+    text-align: center;
+}
+
+/* High Risk Badge */
+.badge-danger {
+    background-color: #fed7d7; /* Light red */
+    color: #c53030; /* Dark red */
+    border: 1px solid #feb2b2;
+}
+
+/* Safe Badge */
+.badge-safe {
+    background-color: #c6f6d5; /* Light green */
+    color: #276749; /* Dark green */
+    border: 1px solid #9ae6b4;
+}
+/* Mobile responsive fixes */
+@media (max-width: 768px) {
+    .dashboard-layout { grid-template-columns: 1fr; }
+    .form-row { flex-direction: column; gap: 0; }
+    .lang-container { position: static; margin-top: 10px; display: flex; justify-content: center;}
+    .navbar { flex-direction: column; }
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.card:hover { transform: translateY(-3px); }
+
+/* Form Inputs */
+.form-group { margin-bottom: 1.5rem; text-align: left; }
+label { display: block; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.95rem; }
+select, input[type="text"], input[type="number"] {
+    width: 100%; padding: 1rem 1.2rem; border-radius: 12px;
+    border: 1px solid var(--border-color); background-color: #f8fafc;
+    font-size: 1rem; font-family: 'Poppins', sans-serif; color: var(--text-main);
+    cursor: pointer; box-sizing: border-box; transition: all 0.3s ease;
+}
+select:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.15); }
+
+/* Buttons */
+button, .btn-primary, .btn-secondary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white; border: none; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600;
+    border-radius: 12px; cursor: pointer; width: 100%; text-align: center;
+    text-decoration: none; display: inline-block; transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+button:hover, .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4); }
+
+.btn-secondary { background: #e2e8f0; color: var(--text-main); box-shadow: none; }
+.btn-secondary:hover { background: #cbd5e1; transform: translateY(-3px); }
+.action-buttons { text-align: center; margin-top: 2rem; }
+.action-buttons .btn-secondary { width: auto; min-width: 250px; }
+
+/* Weather Grid inside Result Card */
+.weather-card h2 { text-align: center; margin-bottom: 1.5rem;}
+.weather-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1.2rem;
+    margin-top: auto; /* Pushes it to bottom if card stretches */
+}
+.weather-grid div {
+    background: #f1f5f9; padding: 1.2rem; border-radius: 16px; text-align: center;
+    font-weight: 500; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+}
+
+footer {
+    text-align: center; color: #e2e8f0; padding: 1.5rem; font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.4); margin-top: auto;
+}

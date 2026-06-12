@@ -1,0 +1,61 @@
+<!-- <!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ ui.history_title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🌾 {{ ui.app_name }}</div>
+    <div class="lang-container">
+        <a href="{{ url_for('index') }}" class="lang-btn">{{ ui.home }}</a>
+    </div>
+</header>
+
+<div class="container dashboard-container">
+    <h1 class="page-title">{{ ui.history_title }}</h1>
+    
+    <div class="card">
+        <div style="overflow-x: auto;">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>{{ ui.date }}</th>
+                        <th>{{ ui.crop_details }}</th>
+                        <th>{{ ui.predicted_pest }}</th>
+                        <th>{{ ui.risk_level }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            <strong>{{ record.crop }}</strong><br>
+                            <small style="color: #718096;">{{ record.state }} - {{ record.stage }}</small>
+                        </td>
+                        <td>{{ record.predicted_pest }}</td>
+                        <td>
+                            {% if record.risk_percentage > 50 %}
+                                <span class="badge badge-danger">{{ record.risk_percentage }}%</span>
+                            {% else %}
+                                <span class="badge badge-safe">{{ record.risk_percentage }}%</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #718096; padding: 2rem;">{{ ui.no_history }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html> -->

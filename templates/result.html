@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ ui.prediction_result }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='chart.js') }}"></script>
+    <style>
+        /* Modern Executive Dashboard Layout Styling */
+        :root {
+            --bg-glass: #ffffff;
+            --border-color: #e2e8f0;
+            --text-dark: #1a202c;
+            --text-muted: #4a5568;
+            --accent-blue: #3182ce;
+            --alert-bg: #ebf8ff;
+            --alert-border: #3182ce;
+            --alert-text: #2b6cb0;
+        }
+
+        body {
+            background-color: #f7fafc;
+            color: var(--text-dark);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .dashboard-wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .dashboard-header-block {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        /* Core 2-Column Split Architecture */
+        .main-dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 30px;
+            margin-bottom: 30px;
+            align-items: start;
+        }
+
+        .dashboard-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dashboard-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Weather Metric Layout Grid */
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 20px;
+        }
+
+        .telemetry-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 20px 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .telemetry-icon {
+            font-size: 1.75rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .telemetry-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .telemetry-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Full Width Remedy Station across the bottom */
+        .remedy-console-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-left: 6px solid #2b6cb0;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .remedy-badge-alert {
+            background: #eef2f7;
+            border: 1px solid #cbd5e1;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vision-preview-frame {
+            margin-top: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            max-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vision-preview-frame img {
+            max-width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <div class="dashboard-header-block">
+        <div style="font-size: 1.5rem; font-weight: 800; color: var(--text-dark); display: flex; align-items: center; gap: 10px;">
+            🌾 {{ ui.app_name }}
+        </div>
+        <div>
+            <a href="/" class="lang-btn" style="text-decoration: none; padding: 8px 20px; border-radius: 8px; font-weight: 600;">{{ ui.home or 'Home' }}</a>
+        </div>
+    </div>
+
+    <h1 style="font-size: 2rem; font-weight: 800; margin-top: 0; margin-bottom: 30px; color: var(--text-dark);">
+        📊 {{ ui.prediction_result }}
+    </h1>
+
+    <div class="main-dashboard-grid">
+        
+        <div style="display: flex; flex-direction: column; gap: 30px;">
+            
+            <div class="dashboard-card">
+                <div class="card-title">🎯 {{ ui.risk }} Analysis</div>
+                
+                <div style="position: relative; width: 190px; height: 190px; margin: 10px auto; filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.06));">
+                    <canvas id="riskChart"></canvas>
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;">
+                        <span style="font-size: 2.2rem; font-weight: 800; color: var(--text-dark);">{{ result.attack_probability }}%</span><br>
+                        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">{{ ui.risk }}</span>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px; font-weight: 600; font-size: 1.05rem; color: var(--text-muted);">
+                    {{ ui.probability }}: <span style="color: var(--text-dark); font-weight: 800;">{{ result.attack_probability }}%</span>
+                </div>
+            </div>
+
+            {% if image_analysis %}
+            <div class="dashboard-card" style="border-top: 4px solid var(--accent-blue);">
+                <div class="card-title">📸 Field Computer Vision Insights</div>
+                
+                <div class="vision-preview-frame">
+                    <img src="{{ image_analysis.url }}">
+                </div>
+                
+                <div style="background: #f8fafc; padding: 15px; border-radius: 10px; margin-top: 15px; border: 1px solid var(--border-color);">
+                    <div style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600;">
+                        {{ ui.likely_pest or 'Identified Target Vector' }}:
+                    </div>
+                    <div style="font-size: 1.25rem; font-weight: 800; color: #e53e3e; margin-bottom: 5px;">
+                        {{ image_analysis.pest_name }}
+                    </div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
+                        Inference Certainty Baseline: <strong style="color: var(--text-dark);">{{ image_analysis.confidence }}</strong>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+
+        <div class="dashboard-card" style="height: calc(100% - 52px); display: flex; flex-direction: column; justify-content: flex-start;">
+            <div class="card-title">🌦 Live Atmospheric Telemetry Data</div>
+            
+            <div class="telemetry-grid">
+                <div class="telemetry-box">
+                    <span class="telemetry-icon">🌡️</span>
+                    <span class="telemetry-label">{{ ui.temp }}</span>
+                    <span class="telemetry-value">{{ weather.temperature }} °C</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-icon">💧</span>
+                    <span class="telemetry-label">{{ ui.humidity }}</span>
+                    <span class="telemetry-value">{{ weather.humidity }} %</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-icon">🌧️</span>
+                    <span class="telemetry-label">{{ ui.rainfall }}</span>
+                    <span class="telemetry-value">{{ weather.rainfall }} mm</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-icon">🌬️</span>
+                    <span class="telemetry-label">{{ ui.wind }}</span>
+                    <span class="telemetry-value">{{ weather.wind_speed }} m/s</span>
+                </div>
+                <div class="telemetry-box">
+                    <span class="telemetry-icon">🌱</span>
+                    <span class="telemetry-label">{{ ui.soil }}</span>
+                    <span class="telemetry-value">{{ weather.soil_moisture }}</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: auto; padding-top: 30px; text-align: center; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; border-top: 1px dashed var(--border-color);">
+                📡 Atmospheric sensor matrix streaming actively from OpenWeather API coordinates.
+            </div>
+        </div>
+
+    </div>
+
+    <div style="margin-bottom: 40px;">
+        {% if result.pest_attack == 1 %}
+            <div class="remedy-console-card">
+                <h2 style="margin-top: 0; margin-bottom: 12px; color: #1a365d; font-size: 1.4rem; display: flex; align-items: center; gap: 10px;">
+                    🛡️ Actionable Mitigation Strategy & Chemical Remedies
+                </h2>
+                <p style="color: #2c5282; margin: 0; font-size: 1.05rem; line-height: 1.6; font-weight: 500;">
+                    {{ remedy }}
+                </p>
+                <div class="remedy-badge-alert">
+                    <span style="color: #3182ce; font-weight: bold;">⚠️ Warning Directive:</span>
+                    <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: 500;">Apply prescribed field mixtures early morning or late evening under optimal wind speeds.</span>
+                </div>
+            </div>
+        {% else %}
+            <div style="background: #f0fff4; border: 1px solid #c6f6d5; border-left: 6px solid #38a169; padding: 25px; border-radius: 16px; color: #276749; font-weight: 600; font-size: 1.1rem; display: flex; align-items: center; gap: 12px;">
+                🎉 🌱 <strong>{{ ui.safe }}</strong>: Ecosystem metrics map within safe historical margins. No high-risk anomalies detected.
+            </div>
+        {% endif %}
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 25px;">
+        <a href="/" class="btn-secondary" style="padding: 10px 25px; border-radius: 8px; text-decoration: none; font-weight: 600;">
+            ⬅ {{ ui.back }}
+        </a>
+        <span style="color: var(--text-muted); font-size: 0.85rem; font-weight: 500;">
+            © 2026 {{ ui.app_name }} | Enterprise Decision Support Architecture
+        </span>
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('riskChart').getContext('2d');
+        const riskProb = parseFloat("{{ result.attack_probability }}");
+        const safeProb = parseFloat((100 - riskProb).toFixed(2));
+
+        let riskGradient = ctx.createLinearGradient(0, 0, 0, 200);
+        riskGradient.addColorStop(0, '#e53e3e'); riskGradient.addColorStop(1, '#cb1c1c');
+
+        let safeGradient = ctx.createLinearGradient(0, 0, 0, 200);
+        safeGradient.addColorStop(0, '#31c48d'); safeGradient.addColorStop(1, '#10b981');
+
+        new Chart(ctx, {
+            type: 'doughnut', 
+            data: {
+                labels: ['{{ ui.risk }}', '{{ ui.safe }}'], 
+                datasets: [{
+                    data: [riskProb, safeProb],
+                    backgroundColor: [riskGradient, '#edf2f7'],
+                    borderWidth: 0, hoverOffset: 0, borderRadius: 0 
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, cutout: '82%',
+                plugins: { legend: { display: false } }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
